@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .perspective-2000 { perspective: 2000px; }
+  .transform-style-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .translate-z-10 { transform: translateZ(20px); }
+  .translate-z-20 { transform: translateZ(40px); }
+}
+
+/* === CINEMATIC PAGE FLIP === */
+@keyframes flip-single {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(-175deg); }
+}
+
+.animate-flip-once {
+  transform-origin: left center;
+  animation: flip-single 0.8s cubic-bezier(0.645, 0.045, 0.355, 1.000) forwards;
+  transform-style: preserve-3d;
+}
+
+/* Staggered Delays for the "Multiple" flips */
+.delay-100 { animation-delay: 100ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Existing Animations from previous steps */
+@keyframes sheen {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.animate-sheen {
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: sheen 3s infinite linear;
+}
+@keyframes gradient-xy {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-bg {
+  background-size: 200% 200%;
+  animation: gradient-xy 15s ease infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
